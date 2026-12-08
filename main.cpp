@@ -63,6 +63,7 @@ void bouncing_spheres() {
 	cam.image_width = 400;
 	cam.samples_per_pixel = 100;
 	cam.max_depth = 50;
+	cam.background = color(0.7, 0.8, 1);
 	cam.vfov = 90;
 	cam.lookfrom = point3(-2, 2, 1);
 	cam.lookat = point3(0, 0, -1);
@@ -84,6 +85,7 @@ void checkered_spheres() {
 	cam.image_width = 400;
 	cam.samples_per_pixel = 100;
 	cam.max_depth = 50;
+	cam.background = color(0.7, 0.8, 1);
 	cam.vfov = 20;
 	cam.lookfrom = point3(13, 2, 3);
 	cam.lookat = point3(0, 0, 0);
@@ -101,6 +103,7 @@ void earth() {
 	cam.image_width = 400;
 	cam.samples_per_pixel = 100;
 	cam.max_depth = 50;
+	cam.background = color(0.7, 0.8, 1);
 	cam.vfov = 20;
 	cam.lookfrom = point3(0, 0, 12);
 	cam.lookat = point3(0, 0, 0);
@@ -119,6 +122,7 @@ void perlin_spheres() {
 	cam.image_width = 400;
 	cam.samples_per_pixel = 100;
 	cam.max_depth = 50;
+	cam.background = color(0.7, 0.8, 1);
 	cam.vfov = 20;
 	cam.lookfrom = point3(13, 2, 3);
 	cam.lookat = point3(0, 0, 0);
@@ -146,6 +150,7 @@ void quads() {
 	cam.image_width = 400;
 	cam.samples_per_pixel = 100;
 	cam.max_depth = 50;
+	cam.background = color(0.7, 0.8, 1);
 	cam.vfov = 80;
 	cam.lookfrom = point3(0, 0, 9);
 	cam.lookat = point3(0, 0, 0);
