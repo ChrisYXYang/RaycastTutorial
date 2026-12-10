@@ -5,6 +5,7 @@
 
 #include "bvh.h"
 #include "camera.h"
+#include "constant_medium.h"
 #include "hittable.h"
 #include "hittable_list.h"
 #include "material.h"
@@ -196,7 +197,7 @@ void cornell_box() {
 	
 	auto reflect = make_shared<metal>(color(1, 1, 1), 0);
 	shared_ptr<hittable> box1 = box(point3(0, 0, 0), point3(165, 330, 165), reflect);
-	box1 = make_shared<rotate_y>(box1, 15);
+	box1 = make_shared<rotate_y>(box1, 30);
 	box1 = make_shared<translate>(box1, vec3(265, 0, 295));
 	world.add(box1);
 	shared_ptr<hittable> box2 = box(point3(0, 0, 0), point3(165, 165, 165), red);

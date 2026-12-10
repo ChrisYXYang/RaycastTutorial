@@ -101,3 +101,11 @@ public:
 private:
 	shared_ptr<texture> tex;
 };
+
+class isotrophic : public material {
+public:
+
+
+private:
+	shared_ptr<texture> tex;
+};
