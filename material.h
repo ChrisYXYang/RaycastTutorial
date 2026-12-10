@@ -104,7 +104,8 @@ private:
 
 class isotrophic : public material {
 public:
-
+	isotrophic(const color& albedo) : tex(make_shared<solid_color>(albedo)) {}
+	isotrophic(shared_ptr<texture> tex) : tex(tex) {}
 
 private:
 	shared_ptr<texture> tex;
