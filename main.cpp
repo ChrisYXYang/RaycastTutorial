@@ -371,25 +371,25 @@ void final_scene(int image_width, int samples_per_pixel, int max_depth) {
 //	cam.render(world);
 //}
 
-double icd(double d) {
-	return 8.0 * std::pow(d, 1.0 / 3.0);
+double f(const vec3& d) {
+	auto cosine_squared = d.z() * d.z();
+	return cosine_squared;
 }
-double pdf(double x) {
-	return (3.0 / 8.0) * x * x;
+double pdf(const vec3& d) {
+	return 1 / (4 * pi);
 }
 int main() {
-	int N = 1;
+	int N = 1000000;
 	auto sum = 0.0;
 	for (int i = 0; i < N; i++) {
-		auto z = random_double();
-		if (z == 0.0) // Ignore zero to avoid NaNs
-			continue;
-		auto x = icd(z);
-		sum += x * x / pdf(x);
+		vec3 d = random_unit_vector();
+		auto f_d = f(d);
+		sum += f_d / pdf(d);
 	}
 	std::cout << std::fixed << std::setprecision(12);
 	std::cout << "I = " << sum / N << '\n';
 }
+
 
 
 
