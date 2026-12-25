@@ -360,7 +360,7 @@ void final_scene(int image_width, int samples_per_pixel, int max_depth) {
 //	camera cam;
 //	cam.aspect_ratio = 1.0;
 //	cam.image_width = 600;
-//	cam.samples_per_pixel = 64;
+//	cam.samples_per_pixel = 1000;
 //	cam.max_depth = 50;
 //	cam.background = color(0, 0, 0);
 //	cam.vfov = 40;
@@ -371,25 +371,27 @@ void final_scene(int image_width, int samples_per_pixel, int max_depth) {
 //	cam.render(world);
 //}
 
-double f(const vec3& d) {
-	auto cosine_squared = d.z() * d.z();
-	return cosine_squared;
+double f(double r2) {
+	// auto x = std::cos(2*pi*r1) * 2 * std::sqrt(r2*(1-r2));
+	// auto y = std::sin(2*pi*r1) * 2 * std::sqrt(r2*(1-r2));
+	auto z = 1 - r2;
+	double cos_theta = z;
+	return cos_theta * cos_theta * cos_theta;
 }
-double pdf(const vec3& d) {
-	return 1 / (4 * pi);
+double pdf() {
+	return 1.0 / (2.0 * pi);
 }
 int main() {
 	int N = 1000000;
 	auto sum = 0.0;
 	for (int i = 0; i < N; i++) {
-		vec3 d = random_unit_vector();
-		auto f_d = f(d);
-		sum += f_d / pdf(d);
+		auto r2 = random_double();
+		sum += f(r2) / pdf();
 	}
 	std::cout << std::fixed << std::setprecision(12);
-	std::cout << "I = " << sum / N << '\n';
+	std::cout << "PI/2 = " << pi / 2.0 << '\n';
+	std::cout << "Estimate = " << sum / N << '\n';
 }
-
 
 
 
