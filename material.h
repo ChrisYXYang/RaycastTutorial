@@ -1,8 +1,15 @@
 #pragma once
 
 #include "hittable.h"
-#include "onb.h"
 #include "texture.h"
+
+class scatter_record {
+public:
+	color attenuation;
+	shared_ptr<pdf> pdf_ptr;
+	bool skip_pdf;
+	ray skip_pdf_ray;
+};
 
 class material {
 public:
@@ -12,7 +19,7 @@ public:
 		return color(0, 0, 0);
 	}
 
-	virtual bool scatter(const ray& r_in, const hit_record& rec, color& attenuation, ray& scattered, double& pdf) const {
+	virtual bool scatter(const ray& r_in, const hit_record& rec, scatter_record& srec) const {
 		return false;
 	}
 
@@ -27,13 +34,10 @@ public:
 	lambertian(const color& albedo) : tex(make_shared<solid_color>(albedo)) {}
 	lambertian(shared_ptr<texture> tex) : tex(tex) {}
 
-	bool scatter(const ray& r_in, const hit_record& rec, color& attenuation, ray& scattered, double& pdf) const override {
-		onb uvw(rec.normal);
-		auto scatter_direction = uvw.transform(random_cosine_direction());
-
-		scattered = ray(rec.p, unit_vector(scatter_direction), r_in.time());
-		attenuation = tex->value(rec.u, rec.v, rec.p);
-		pdf = dot(uvw.w(), scattered.direction()) / pi;
+	bool scatter(const ray& r_in, const hit_record& rec, scatter_record& srec) const override {
+		srec.attenuation = tex->value(rec.u, rec.v, rec.p);
+		srec.pdf_ptr = make_shared<cosine_pdf>(rec.normal);
+		srec.skip_pdf = false;
 		return true;
 	}
 
@@ -118,10 +122,10 @@ public:
 	isotrophic(const color& albedo) : tex(make_shared<solid_color>(albedo)) {}
 	isotrophic(shared_ptr<texture> tex) : tex(tex) {}
 
-	bool scatter(const ray& r_in, const hit_record& rec, color& attenuation, ray& scattered, double& pdf) const override {
-		scattered = ray(rec.p, random_unit_vector(), r_in.time());
-		attenuation = tex->value(rec.u, rec.v, rec.p);
-		pdf = 1 / (4 * pi);
+	bool scatter(const ray& r_in, const hit_record& rec, scatter_record& srec) const override {
+		srec.attenuation = tex->value(rec.u, rec.v, rec.p);
+		srec.pdf_ptr = make_shared<sphere_pdf>();
+		srec.skip_pdf = false;
 		return true;
 	}
 
